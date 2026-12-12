@@ -1,0 +1,42 @@
+{
+  "title": "A one-sided asymptotic Reed bound for the dichromatic number",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-12",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>Let W(D) be the maximum order of a bidirected clique in a digraph D. For integers 1 ≤ W ≤ N with W(D) ≤ W, put g = N − W. If min{Δ⁺(D), Δ⁻(D)} ≤ N − 1 and g ≥ 1, the dichromatic number is at most (N + W)/2 + O(g<sup>3/4</sup> log(2g)), uniformly in N and the order of D. The opposite degree is unrestricted. Equal clique blowups of a directed triangle show that the coefficient 1/2 in the saving from N is sharp.</p><p>Put P = 1 + max<sub>v</sub> √(d⁺(v)d⁻(v)). For sufficiently large N with P ≤ N and 0 ≤ g ≤ N<sup>1/1000</sup>, the bound improves to ⌊(N + W)/2⌋. Consequently, when both maximum degrees are at most N − 1, every fixed 0 ≤ c &lt; 1/2 gives the uniform bound ⌈(1 − c)N + cW⌉ for sufficiently large N.</p><p>For oriented graphs the bound is δ/2 + O((δ + 1)<sup>3/4</sup> log(δ + 2)), where δ = max<sub>v</sub> min{d⁺(v), d⁻(v)}. This resolves Problems 8 and 9 of Kawarabayashi and Picasarri-Arrieta. For general digraphs, a split-clique construction of Picasarri-Arrieta attains dichromatic number 2t with δ = 2t − 1 and W(D) = t, giving a linear obstruction to the midpoint with δ + 1. A five-vertex example shows how mixing incoming and outgoing recolouring steps can create a directed cycle.</p><p>A nonlinear geometric-mean estimate yields the bound ⌈(1 − c)P + cW(D)⌉ for every fixed 0 ≤ c &lt; c<sub>*</sub> = (9 − √17)/16 and sufficiently large P. The asymptotic half bound holds when W(D) = O(P<sup>3/4</sup> log(P + 1)). The unrestricted geometric-mean half bound remains open for large gaps.</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "dichromatic number",
+    "Reed's conjecture",
+    "digraph colouring",
+    "maximum out-degree",
+    "bidirected clique",
+    "local lemma",
+    "graph theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/asymptotic-digraph-reed-conjecture-half/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25114587",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

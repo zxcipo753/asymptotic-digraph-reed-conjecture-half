@@ -1,0 +1,6 @@
+release/
+*.aux
+*.log
+*.out
+*.toc
+__pycache__/

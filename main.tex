@@ -1,0 +1,1611 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,
+  citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{
+  pdftitle={A one-sided asymptotic Reed bound for the dichromatic number},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{transversal}{Acyclic transversal lemma}
+\newcommand{\tD}{\widetilde{\Delta}}
+\newcommand{\EE}{\mathbb{E}}
+
+\title{A one-sided asymptotic Reed bound\\ for the dichromatic number}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(D\) be a digraph of maximum out-degree at most \(N-1\), let \(W\)
+be the order of a largest bidirected clique, and put \(g=N-W\).
+For \(g\ge1\) we prove that the dichromatic number of \(D\) is at most
+\((N+W)/2+O(g^{3/4}\log(2g))\), with no restriction on the in-degrees.
+The coefficient of \(g\) in the saving from \(N\) is best possible.
+For oriented graphs the resulting half bound holds even with the maximum,
+over vertices, of the smaller of the two degrees.
+Put \(P=1+\max_v\sqrt{d^+(v)d^-(v)}\). If \(P\le N\) and
+\(0\le g\le N^{1/1000}\), we obtain \(\lfloor(N+W)/2\rfloor\) colours
+for all sufficiently large \(N\). For arbitrary gaps we obtain
+\(\lceil(1-c)P+cW\rceil\) colours for each fixed
+\(0\le c<(9-\sqrt{17})/16\) and all sufficiently large \(P\).
+\end{abstract}
+
+\section{Introduction and results}\label{sec:intro}
+
+Reed's conjecture \cite{Ree98} places the chromatic number of a graph at
+most halfway, up to rounding, between its clique number and the greedy
+bound. For a digraph there are several natural choices of greedy bound.
+Indeed, a vertex can be added to an acyclic colour class whenever it has
+no out-neighbour in the class, or whenever it has no in-neighbour there.
+We first ask how much of the gap to the clique number one can save if
+only the out-degrees are bounded.
+
+All digraphs are finite, without loops or repeated arcs. Two opposite arcs
+form a \emph{digon}. A \emph{clique} is a set of vertices in which every
+pair forms a digon, and \(W(D)\) is its maximum order. A colouring of \(D\)
+partitions its vertices into classes inducing acyclic digraphs. The least
+number of colours is the \emph{dichromatic number} \(\vec{\chi}(D)\)
+\cite{NL82,Moh10}. Reversing all arcs preserves both parameters. Replacing
+each edge of a graph by a digon recovers the ordinary clique and chromatic
+numbers. The empty digraph needs no colours. We assume \(D\) is nonempty
+when taking maxima over vertices.
+
+Write \(N^+(v),N^-(v)\) for the out- and in-neighbourhoods of \(v\),
+respectively, and \(d^\pm(v)=|N^\pm(v)|\). We use
+\[
+\begin{aligned}
+ \Delta^\pm(D)&=\max_v d^\pm(v),&
+ \Delta_{\max}(D)&=\max\{\Delta^+(D),\Delta^-(D)\},\\
+ \Delta_{\min}(D)&=\max_v\min\{d^+(v),d^-(v)\},&
+ \tD(D)&=\max_v\sqrt{d^+(v)d^-(v)} .
+\end{aligned}
+\]
+For positive integers \(W\le N\), put
+\[
+ g=N-W,\qquad
+ K_0=\left\lceil\frac{N+W}{2}\right\rceil=N-\lfloor g/2\rfloor,
+ \qquad B(N)=128\lceil\log_2 N\rceil\lceil N^{3/4}\rceil .
+\]
+Allowing upper bounds for both parameters will be useful when passing to
+induced subdigraphs.
+
+\begin{theorem}[One-sided asymptotic Reed bound]\label{thm:one}
+Let \(1\le W\le N\) be integers. Every digraph \(D\) with \(W(D)\le W\)
+and \(\min\{\Delta^+(D),\Delta^-(D)\}\le N-1\) satisfies
+\begin{equation}\label{eq:one}
+ \vec{\chi}(D)\le \min\{N,K_0+2B(N)\}.
+\end{equation}
+If \(g\ge1\), one may replace \(B(N)\) by \(B(\min\{N,100g\})\).
+In particular the saving from \(N\) is at least \(g/2-o(g)\) as
+\(g\to\infty\), uniformly in \(N\) and the order of \(D\).
+\end{theorem}
+
+By reversal it suffices to bound \(\Delta^+\), leaving \(\Delta^-\)
+arbitrarily large. To see sharpness, replace each vertex of a directed
+triangle \(\vec{C}_3\) by a clique of order \(t\), and put all arcs in the
+indicated direction between successive parts. Each degree is \(2t-1\),
+so we can take \(N=2t\) and \(W=t\). An acyclic set meets each part at
+most once and misses at least one part. Conversely, for even \(t\) we can
+partition the vertices into \(t/2\) pairs of each of the three possible
+part types. For odd \(t\) do this on \(t-1\) vertices per part, then use a
+pair and a singleton. Thus
+\[
+ \vec{\chi}(D)=\lceil 3t/2\rceil=K_0 .
+\]
+Since \(g=t\), no coefficient greater than \(1/2\) in the saving is
+possible even with an \(o(g)\) error.
+
+\begin{theorem}[Exact floor rounding for a growing gap and uniform coefficients]
+\label{thm:floor}
+For all sufficiently large integers \(N\) and every integer \(1\le W\le N\),
+if \(\tD(D)\le N-1\), \(W(D)\le W\) and \(0\le g\le N^{1/1000}\), then
+\begin{equation}\label{eq:floor}
+ \vec{\chi}(D)\le N-\lceil g/2\rceil
+      =\left\lfloor\frac{N+W}{2}\right\rfloor\le K_0 .
+\end{equation}
+Consequently, for each fixed \(0\le c<1/2\), all sufficiently large \(N\)
+depending only on \(c\), and all \(1\le W\le N\), the hypotheses
+\(\Delta_{\max}(D)\le N-1\) and \(W(D)\le W\) imply
+\begin{equation}\label{eq:uniform}
+ \vec{\chi}(D)\le N-\lfloor cg\rfloor
+                =\lceil(1-c)N+cW\rceil .
+\end{equation}
+Under the hypotheses of Theorem~\ref{thm:one}, \eqref{eq:uniform} holds
+whenever \(g\) is sufficiently large in terms of \(c\) alone.
+\end{theorem}
+
+Put \(P=\tD(D)+1\). Kawarabayashi and Picasarri-Arrieta
+\cite[Conjecture~1.6]{KP24} conjectured that
+\(\vec{\chi}(D)\le\lceil(P+W(D))/2\rceil\). When \(N=\lceil P\rceil\),
+we have \(K_0=\lceil(P+W)/2\rceil\), since rounding the numerator up
+before dividing by two leaves the final ceiling unchanged. For odd \(g\)
+the floor in \eqref{eq:floor} saves one more colour. The small exponent
+in Theorem~\ref{thm:floor} allows all the estimates in the proof to hold
+uniformly throughout the stated range.
+
+\begin{corollary}[Geometric mean, all gaps]
+Let \(P=\tD(D)+1\), \(N=\lceil P\rceil\), \(W=W(D)\) and \(g=N-W\).
+For \(g\ge1\),
+\[
+ \vec{\chi}(D)\le
+ \min\left\{\frac N2+W,\ \frac{W+\sqrt{W^2+8N^2}}4\right\}
+       +1+2B(200g).
+\]
+In particular, put \(c_*=(9-\sqrt{17})/16\approx0.3048\).
+For every fixed \(0\le c<c_*\) and all sufficiently large \(P\),
+\[
+ \vec{\chi}(D)\le \lceil(1-c)P+cW(D)\rceil .
+\]
+\end{corollary}
+
+Section~\ref{sec:geometric} proves the nonlinear bound \eqref{eq:nonlinear}
+and gives the coefficient \(c_*\) up to an error sublinear in the gap.
+The geometric-mean bound with coefficient \(1/2\) remains open for
+unrestricted large gaps.
+
+\subsection*{Oriented graphs and the choice of degree}
+
+An oriented graph has no digons. For every such graph, with
+\(\delta=\Delta_{\min}(D)\), we obtain
+\[
+ \vec{\chi}(D)\le \frac{\delta}{2}
+       +O\bigl((\delta+1)^{3/4}\log(\delta+2)\bigr).
+\]
+This gives the Reed coefficient \(1/2\) even when the smaller direction
+varies with the vertex. In particular it resolves Problems~8 and~9 of
+Kawarabayashi and Picasarri-Arrieta \cite{KP26}, which ask respectively
+for a positive proportional saving and a saving of two colours from
+large \(\Delta^+\). We also obtain
+\[
+ \vec{\chi}(D)\le \frac{P+W(D)}{2}
+                  +O\bigl(P^{3/4}\log(P+1)\bigr)
+ \quad\text{if } W(D)=O\bigl(P^{3/4}\log(P+1)\bigr).
+\]
+Section~\ref{sec:gap} deduces both estimates from a reduction in
+\cite{KP24}. It also records two obstructions. A split-clique construction
+of Picasarri-Arrieta \cite{Pic23}, noted in \cite[Section~8]{KP24}, gives
+\(\delta=2t-1\), \(W(D)=t\) and \(\vec{\chi}(D)=2t\), ruling out the
+analogous midpoint with \(\delta+1\) and \(W(D)\) even up to sublinear
+error. A five-vertex example shows why a pair of recolourings can fail
+when one uses an incoming arrow and the other an outgoing arrow.
+
+\subsection*{Relation to earlier bounds}
+
+Harutyunyan and Mohar \cite{HM11} obtained a positive proportional saving
+from large \(\tD\) for oriented graphs. For general digraphs,
+Kawarabayashi and Picasarri-Arrieta \cite[Theorem~1.7]{KP24} proved
+\(\vec{\chi}(D)\le\lceil(1-c)P+cW(D)\rceil\) for some absolute \(c>0\).
+For the maximum out-degree, a consequence of the theorem of Harutyunyan,
+Kawarabayashi, Picasarri-Arrieta and Puig i Surroca
+\cite[Theorem~12]{HKPP25} is that oriented graphs of sufficiently large
+\(\Delta^+\) have dichromatic number at most \(\Delta^+-1\).
+
+The fixed-gap case of \eqref{eq:floor} already follows from
+\cite[Theorem~7]{KP26}. That theorem states that for each fixed integer
+\(b\) and sufficiently large \(\tD\), the inequality
+\(W(D)\le\tD-2b\) implies \(\vec{\chi}(D)\le\tD-b\).
+Indeed, put \(q=\lfloor\tD\rfloor\) and \(E=\lceil g/2\rceil\). Each
+vertex has at least one degree at most \(q\), so greedy insertion on
+that side uses at most \(q+1\) colours. This suffices if \(q<N-E\).
+Otherwise \(b=q-(N-E)\) lies in \([0,E-1]\), since \(q\le N-1\), and
+\[
+ W(D)\le W\le N-2E+1\le 2(N-E)-q=q-2b\le\tD-2b .
+\]
+For fixed \(g\) there are only finitely many such \(b\), and in this
+case \(q\ge N-E\) tends to infinity. Their theorem gives
+\(\vec{\chi}(D)\le\lfloor\tD-b\rfloor=N-E\).
+The point of \eqref{eq:floor} is to allow the gap itself to grow as a
+power of \(N\).
+
+\subsection*{Outline of the proof}
+
+We adapt the path-counting argument of Wu and Peng \cite{WP26}.
+Suppose two uncoloured vertices could each take the colour of the same
+vertex upon its removal. If both become sinks relative to the unchanged
+colour class, even an arc between them is harmless. Only a digon can
+prevent the joint move. Section~\ref{sec:paths} uses this observation
+at the first meeting of two paths to bound the number of paths ending
+at a vertex.
+
+With three or more moves a directed cycle can lie entirely among the
+new recipients. We order the vertices so that the forward arcs meet
+every cycle and have bounded degrees in both directions. We also join
+each uncoloured vertex to every vertex its path could visit. The backward
+count bounds the degree at the other end of this relation. Together
+these two bounds make the local lemma applicable even when the original
+in-degrees are unbounded. Sections~\ref{sec:prob}--\ref{sec:disperse}
+prove \eqref{eq:one}, and Section~\ref{sec:gap} reduces the error to a
+function of \(g\).
+
+For exact rounding, Sections~\ref{sec:cores}--\ref{sec:finish} adapt
+the large-clique argument of \cite{WP26}. We choose one
+direction at each clique, coordinate the colours of vertices that
+interact with two cliques in opposite directions, and use an acyclic
+transversal to place colours with few choices.
+
+\section{Moving holes and counting paths}\label{sec:paths}
+
+Throughout Sections~\ref{sec:paths}--\ref{sec:gap} we take
+\(\Delta^+(D)\le N-1\) and \(W(D)\le W\) in the proof of
+Theorem~\ref{thm:one}. A partial \(k\)-colouring assigns colours in
+\([k]=\{1,\ldots,k\}\) to a subset of the vertices, with each colour
+class acyclic. Fix a partial colouring \(\phi\) that colours as many
+vertices as possible. Call the uncoloured vertices \emph{holes}, write
+\(H\) for their set, and let \(V_a\) be the original class of colour \(a\).
+
+\subsection*{Paths and the continuation test}
+
+Write \(x\rightsquigarrow y\) if \(y\in V_a\) and
+\(N^+(x)\cap V_a=\{y\}\) for some \(a\). Arrows always refer to
+\(\phi\). A path is a sequence \(\pi=(x_0,\ldots,x_j)\) starting at a
+hole and following arrows, with distinct colours \(c_i=\phi(x_i)\)
+for \(1\le i\le j\). In particular its vertices are distinct. To
+\emph{shift} the path, give \(x_{i-1}\) colour \(c_i\) for every
+\(1\le i\le j\) and leave \(x_j\) uncoloured. In class \(c_i\) the
+new vertex has no out-neighbour among the remaining original vertices.
+The class stays acyclic, and the number of coloured vertices stays
+the same. A path of length zero leaves the colouring unchanged.
+
+Fix positive integers \(R,T\) satisfying
+\begin{equation}\label{eq:branch}
+ R\le 2k-N+1-T .
+\end{equation}
+After shifting a path of length \(j<T\), giving its final hole any
+colour must create a directed cycle, by maximality of the number
+coloured. In particular every colour occurs among its out-neighbours.
+If \(s\) colours occur just once, then
+\(2k-s\le N-1\). Discarding the path colours leaves at least
+\(2k-N+1-j\ge R\) singleton occurrences in unchanged classes. Each
+gives an extension by an arrow in the original colouring. Fix \(R\)
+such extensions deterministically at each prefix.
+
+We construct the path distributions from all holes together, one
+level at a time. A prefix reaching a level before the decision to stop
+there is an \emph{arrival}. All holes continue at level zero. At a
+vertex \(v\) and level \(1\le j<T\), continue all arrivals there if
+and only if the following test succeeds.
+\begin{quote}
+For every \(S\subseteq[k]\) with \(|S|\le2T\) and every \(J\subseteq H\)
+with \(|J|\le1\), some level-\(j\) arrival at \(v\) starts outside \(J\)
+and has its first \(j-1\) colours outside \(S\).
+\end{quote}
+If the test fails, all arrivals there stop. At level \(T\) every
+arrival stops. Each continuation chooses uniformly among its \(R\)
+extensions. Thus a particular arrival of length \(j\) has probability
+\(R^{-j}\) from its own start. All supports and stopping decisions
+are fixed before any paths are sampled.
+
+\begin{lemma}[Backward count]\label{lem:backward}
+For \(1\le j\le T\), at most \(W^j\) arrivals of length \(j\) end at a
+fixed vertex \(v\). At most \(W^{j-1}\) do so from a prescribed hole,
+and at most \(W^{j-1}\) do so with a prescribed colour at any one
+prescribed position \(1\le i<j\).
+\end{lemma}
+
+\begin{proof}
+Fix a nonempty suffix \((c_{i+1},\ldots,c_j)\) of the colour word of
+arrivals at \(v\). If \(i>0\), take for each possible preceding colour
+one representative \(x_i\) and an arrival witnessing it. If \(i=0\),
+take the distinct possible starting holes for the entire word. We claim
+that the representatives form a clique.
+
+Suppose two of them, \(x_i,y_i\), do not form a digon. Their tails
+meet at the latest at \(v\). Let \(m>i\) be the first index with
+\(x_m=y_m\). The suffix colours are distinct and neither representative
+has any of them, so the tails cannot meet at different indices. Once
+they meet, uniqueness of the indicated out-neighbour makes them
+coincide thereafter.
+
+When \(i>0\), put \(a=\phi(x_i)\), \(b=\phi(y_i)\) and let \(S\)
+consist of the suffix colours. Here \(a\ne b\). Both prefixes continued
+at level \(i\). At \(x_i\) use the test with \(S\cup\{b\}\) and no
+excluded start to obtain a replacement prefix from a hole \(h\).
+Let \(A\) be its set of colours, including \(a\). At \(y_i\) use the test
+with \(S\cup A\), excluding the start \(h\). The two forbidden colour
+sets have sizes at most \(j-i+1\) and \(j\), respectively, and neither
+contains the last colour of the corresponding prefix. The new prefixes
+therefore have disjoint colour sets and distinct starts. They use no
+suffix colours and meet the tails only at their own joins. We may
+append the original tails because all arrows refer to \(\phi\). The
+concatenations need only be paths that can be shifted, so membership
+in the sampled support is immaterial. For \(i=0\) the two distinct
+holes already give the required prefixes.
+
+Shift both paths as far as their first meeting and leave the common
+vertex there uncoloured. In each affected class the unchanged part
+is acyclic. Every new member has lost its unique original out-neighbour
+of the assigned colour, and hence sends no arc to the unchanged part.
+A new cycle would lie entirely among new members. Only the colours
+\(c_{i+1},\ldots,c_m\) are assigned twice. For the first of these the
+two recipients lack a digon by hypothesis. For each subsequent colour
+the recipients formerly belonged to the same acyclic colour class, so
+again they lack a digon. All classes remain acyclic. We have filled
+two holes while creating just one, a contradiction.
+
+The final colour is determined by \(v\). Reading backwards we have at
+most \(W\) choices for each of the \(j-1\) preceding colours and at
+most \(W\) choices of start. The start and the word determine the path
+by uniqueness at every arrow. Prescribing the start or one of these
+colours removes one factor of \(W\).
+\end{proof}
+
+\subsection*{Endpoint and visit probabilities}
+
+Let \(\Pr_h\) denote the path law from \(h\), and assume \(R>W\).
+If the test fails at \(v\) at level \(1\le j<T\), a single pair
+\(S,J\) witnesses failure. Every arrival starts in \(J\) or has one of
+the colours in \(S\) in one of its first \(j-1\) positions.
+Lemma~\ref{lem:backward} bounds the number stopping there by
+\[
+ \bigl(1+2T(j-1)\bigr)W^{j-1}\le 2T^2W^{j-1}.
+\]
+Using the unrestricted count at level \(T\) and summing a geometric
+series gives
+\begin{equation}\label{eq:ends}
+ \sum_{h\in H}\Pr_h(\pi\text{ ends at }v)
+ \le \left(\frac WR\right)^T
+     +\sum_{j=1}^{T-1}\frac{2T^2W^{j-1}}{R^j}
+ \le \left(\frac WR\right)^T+\frac{2T^2}{R-W}.
+\end{equation}
+The summed probability of visiting \(v\) at position \(j\) is at most
+\((W/R)^j\le1\), also for \(j=0\) since the starts are distinct.
+At \(j<T\), the summed probability of assigning a specified colour
+to \(v\) at that position is at most \(1/R\), since at most one of
+the \(R\) extensions assigns it.
+
+\section{Probabilistic tools}\label{sec:prob}
+
+\subsection*{A conditional local lemma}
+
+Let \(\mathcal A\) be a finite family of events with an undirected
+graph on \(\mathcal A\). For \(\mathcal S\subseteq\mathcal A\) write
+\(D_{\mathcal S}=\bigcap_{B\in\mathcal S}\overline B\).
+Suppose there are numbers \(0<z_A<1\) such that
+\[
+ \Pr(A\mid D_{\mathcal S})\le z_A\prod_{B\sim A}(1-z_B)
+\]
+whenever \(\mathcal S\) consists of nonneighbours of \(A\) other than
+\(A\) itself and the conditioning has positive probability. Then
+\(\Pr(D_{\mathcal A})>0\).
+
+In fact, \(\Pr(A\mid D_{\mathcal S})\le z_A\) for every
+\(\mathcal S\subseteq\mathcal A\setminus\{A\}\). Induct on the size
+of \(\mathcal S\), starting with the displayed hypothesis for the empty
+set. The product rule and the bounds for shorter lists first give
+\(\Pr(D_{\mathcal S})>0\). Split \(\mathcal S\) into the nonneighbours
+\(\mathcal U\) and neighbours \(\mathcal V\) of \(A\). If
+\(\mathcal V\) is empty the hypothesis suffices. Otherwise
+\[
+ \Pr(A\mid D_{\mathcal S})
+ =\frac{\Pr(A\cap D_{\mathcal V}\mid D_{\mathcal U})}
+        {\Pr(D_{\mathcal V}\mid D_{\mathcal U})}
+ \le\frac{z_A\prod_{B\sim A}(1-z_B)}
+           {\prod_{B\in\mathcal V}(1-z_B)}
+ \le z_A .
+\]
+For the denominator, expose the avoidances in \(\mathcal V\) in
+sequence, each time conditioning on a shorter list. This proves the
+induction, and the product rule gives the assertion.
+
+For events determined by independent trials we may join events that
+share a trial. In either setting, if \(q\) is a common bound on the
+required conditional probabilities and \(d_0\) bounds the event degree,
+it suffices that \(4q(d_0+1)\le1\). Indeed, take
+\(z=1/(2(d_0+1))\) and use \((1-z)^{d_0}\ge1-d_0z\ge1/2\).
+
+\begin{transversal}
+Suppose the vertices of a digraph are partitioned into parts of size
+\(b\), and every vertex sends at most \(a\) arcs to other parts.
+If \(b\ge16a\) and \(b\ge3\), one can choose one vertex from each part
+so that the chosen set is acyclic. The same conclusion holds for a
+bound on incoming arcs.
+\end{transversal}
+
+\begin{proof}
+Reversal gives the incoming case. Choose one vertex independently and
+uniformly from each part. For every simple directed cycle of length
+\(l\ge2\) using distinct parts, forbid the event that all its vertices
+are chosen. Its probability is \(b^{-l}\), and we give it weight
+\(z=(2/b)^l\). At most \(ba^{l-1}\) such cycles of length \(l\) meet
+a given part, by starting there and ignoring the closing requirement.
+Thus the sum of weights through any one part is at most
+\[
+ \sum_{l\ge2} ba^{l-1}(2/b)^l
+    =\frac{4a/b}{1-2a/b}\le\frac27<\frac12 .
+\]
+The product of \(1-z\) over events using that part is at least one
+minus the sum. Multiplying these products for the \(l\) parts of a
+cycle gives a lower bound \(2^{-l}\) on its neighbour product, since
+the extra copies of factors and the event's own factors only decrease
+the product. Now \((2/b)^l2^{-l}=b^{-l}\), as required by the local
+lemma. If there are no such cycles every choice works.
+\end{proof}
+
+\subsection*{Two tail bounds}
+
+Let \(Y\) be a sum of independent indicators with weights in
+\([0,M]\), where \(M>0\), and write \(\mu=\EE Y\). The chord inequality
+\(e^{su}\le1+u(e^s-1)\) for \(0\le u\le1\), followed by
+\(1+x\le e^x\) and multiplication over the summands, gives
+\(\EE e^{sY/M}\le\exp((e^s-1)\mu/M)\). Applying Markov's inequality
+at \(s=\log 2\) and \(s=-\log 2\), respectively, gives
+\begin{equation}\label{eq:tails}
+ \Pr(Y\ge t)\le e^{(\mu-t\log 2)/M},\qquad
+ \Pr(Y\le\mu/2)\le e^{-(1-\log 2)\mu/(2M)} .
+\end{equation}
+Here and below \(\log\) is natural. Integrating \(1/x\) on \([1,2]\)
+between its minimum and its chord gives \(1/2<\log 2<3/4\).
+
+\section{Simultaneous shifts with unbounded in-degree}\label{sec:conflicts}
+
+The backward count deals with a pair of paths. To control cycles
+through several paths, we first choose a set of arcs meeting every
+directed cycle. The useful feature of this set is that both of its
+maximum degrees are small.
+
+Order the vertices by repeatedly placing a vertex of in-degree at most
+\(N-1\) in the remaining digraph \emph{last} among the remaining
+vertices. Such a vertex exists because the average in-degree equals
+the average out-degree in every induced subdigraph. Let \(F\) be the
+spanning subdigraph of arcs directed from earlier to later vertices.
+At most \(N-1\) arcs of \(F\) enter any vertex by its removal step,
+and at most \(N-1\) leave it by hypothesis. Every directed cycle uses
+an arc of \(F\), since all other arcs strictly decrease in the order.
+
+Independently at each hole, with probability \(p\) activate the hole
+and propose a path drawn from its law, and otherwise propose nothing.
+Two proposals \emph{conflict} if they share a vertex or assign the
+same colour to the two ends of an arc of \(F\), in either order.
+Keep all proposals having no conflict. Their paths are vertex-disjoint.
+After the simultaneous shift, no new member of a colour class sends an
+arc to an unchanged member. Any new monochromatic cycle would consist
+entirely of new members and contain an arc of \(F\). Its ends would
+have received their colour on distinct paths, since the colours along
+one path are distinct. This contradicts the choice of proposals.
+Thus the simultaneous shift preserves a maximum partial colouring.
+
+Fix the path of one active proposal. The sum over the other holes of
+the probabilities that they propose a conflicting path is at most
+\begin{equation}\label{eq:lambda}
+ \lambda=p\bigl((T+1)^2+2T^2N/R\bigr).
+\end{equation}
+For a common vertex, choose a vertex of the fixed path and a position
+on the other path in at most \((T+1)^2\) ways. The summed visit
+probability before activation is at most one. For each of the at most
+\(T\) assignments on the fixed path, there are fewer than \(2N\)
+neighbours in \(F\) in the two directions combined and \(T\) possible
+assignment positions on the other path. For each choice the summed
+probability before activation is at most \(1/R\), by Section~\ref{sec:paths}.
+
+\begin{lemma}[Conflicts]\label{lem:conflicts}
+If \(\lambda\le1/512\), then for every \(X\subseteq H\) the number
+\(Z_X\) of active holes in \(X\) having a conflict satisfies
+\[
+ \Pr(Z_X\ge p|X|/4)\le e^{-p|X|/16}.
+\]
+\end{lemma}
+
+\begin{proof}
+Form the graph whose vertices are active holes and whose edges are
+conflicts. In each nonsingleton component meeting \(X\), take a
+spanning tree, root it in \(X\) and order the children at every vertex.
+The resulting forest contains all vertices counted by \(Z_X\). Hence
+\[
+ 2^{Z_X}\le\sum_{\mathcal F} 2^{|V(\mathcal F)|}
+      \mathbf 1_{\{\mathcal F\text{ present}\}},
+\]
+where the sum includes the empty forest and all unordered collections
+of disjoint rooted ordered trees on distinct hole labels, each with
+root in \(X\) and at least one edge. Presence requires only the indicated
+activations and conflicts.
+
+Fix an ordered tree shape with \(r\) edges. The sum of its presence
+probabilities over injective labellings with root in \(X\) is at most
+\(p|X|\lambda^r\). To see this, delete a nonroot leaf and expose the
+proposals on the remaining labels. Whenever the smaller tree is present,
+the sum over unused leaf labels of their conditional probabilities of
+proposing a conflict with the parent is at most \(\lambda\), by
+independence and \eqref{eq:lambda}. Repeating leaves only the root,
+whose activation probabilities sum to \(p|X|\).
+
+There are at most \(4^r\) ordered shapes, since the \(2r\) down or up
+steps of a depth-first traversal determine the shape. Presence
+probabilities multiply for disjoint trees. Sum the products over
+ordered lists of \(m\) trees and divide by \(m!\) to forget the order.
+Dropping disjointness between trees in this sum of products only
+increases it. Summing over \(m\ge0\) gives
+\[
+\begin{aligned}
+ \EE 2^{Z_X}
+ &\le \exp\left(p|X|\sum_{r\ge1}2^{r+1}4^r\lambda^r\right)\\
+ &=\exp\left(p|X|\frac{16\lambda}{1-8\lambda}\right)
+ \le e^{p|X|/16},
+\end{aligned}
+\]
+since the fraction is at most \(2/63<1/16\). Markov's inequality
+now bounds the required probability by
+\(\exp((1/16-(\log 2)/4)p|X|)\le e^{-p|X|/16}\).
+\end{proof}
+
+\section{Dispersing the holes}\label{sec:disperse}
+
+We prove \eqref{eq:one}. Colouring in any order and avoiding colours on
+already coloured out-neighbours uses at most \(N\) colours. The last
+vertex coloured on a directed cycle prevents it from being monochromatic.
+This also settles \(N=1\). For \(N\ge2\) set
+\[
+\begin{gathered}
+ L=\lceil\log_2 N\rceil,\qquad d=N^{1/4},\qquad B=B(N),\\
+ k=K_0+B,\qquad R=W+B,\qquad
+ T=\lceil RL/B\rceil,\qquad p=N^{-1/2}.
+\end{gathered}
+\]
+If \(k\ge N\) the greedy bound suffices. Otherwise \(W+2B<N\) and
+\(R<N\). As \(B\ge128Ld^3\), we have \(d>256\). Since \(RL/B\ge1\),
+\[
+ T\le\frac{2RL}{B}\le\frac d{64}\le B,\qquad
+ \frac{T^2N}{R}\le\frac{4N^2L^2}{B^2}\le\frac{d^2}{4096}.
+\]
+Now \(2k-N+1\ge W+2B+1\) gives \eqref{eq:branch}. Also
+\((T+1)^2\le4T^2N/R\) and \(p=d^{-2}\), so
+\(\lambda\le6/4096<1/512\). As \(W/R=1-B/R\le e^{-B/R}\),
+the right-hand side of \eqref{eq:ends} is at most
+\begin{equation}\label{eq:load}
+ e^{-BT/R}+\frac{2T^2}{B}
+ \le \frac1N+\frac{2T^2}{B}\le\frac{B}{128N}.
+\end{equation}
+Indeed, \(BT/R\ge L\) and \(e^{-L}\le2^{-L}\le1/N\). Multiplying
+the last comparison by \(128N/B\) reduces it to
+\[
+ \frac{128}{B}+\frac{256T^2N}{B^2}
+ \le\frac12+\frac{256}{4096\cdot128^2}<1,
+\]
+where we used \(B\ge256\), \(T\le d/64\) and \(B\ge128d^3\).
+
+\subsection*{One round}
+
+For a maximum partial \(k\)-colouring use the proposals of
+Section~\ref{sec:conflicts}. At \(v\) we need only monitor
+\(U_v=N_F^+(v)\). Write \(X=U_v\cap H\) and \(m=|X|\). Impose the
+following conditions at every \(v\).
+\begin{enumerate}
+\item At most \(pB/16\) active paths end in \(U_v\), counted before
+discarding conflicts.
+\item If \(m\ge B/2\), at least \(pm/2\) members of \(X\) activate and
+at most \(pm/4\) members activate and have a conflict.
+\end{enumerate}
+The first count is a sum of independent indicators, one per hole, of
+total mean at most \(pB/128\) by \eqref{eq:load} and \(|U_v|<N\).
+Its upper tail is at most \(e^{-pB/64}\) by \eqref{eq:tails}, since
+\(1/128-(\log 2)/16<-1/64\). The activation count has mean \(pm\)
+and lower tail at most \(e^{-pm/8}\) by \eqref{eq:tails}.
+Lemma~\ref{lem:conflicts} gives \(e^{-pm/16}\) for the remaining tail.
+Thus the probability of failure at \(v\) is at most \(3e^{-pB/64}\).
+
+To bound dependencies, form a simple undirected auxiliary graph on
+\(V(D)\). Include the underlying edges of \(F\) and join each hole to
+every other vertex on any possible path from it. A hole can reach at
+most \(\sum_{j=1}^T R^j\) such vertices. By Lemma~\ref{lem:backward}
+at most \(\sum_{j=1}^T W^j\) distinct starts can reach a given coloured
+vertex. No path visits another hole. Thus every closed neighbourhood
+in the auxiliary graph has size at most
+\[
+ 1+2(N-1)+\sum_{j=1}^T N^j\le2N+2N^T\le N^{T+2}.
+\]
+A path ending in \(U_v\) starts within distance two of \(v\).
+A hole of \(X\) is at distance one, and the starts of two potentially
+conflicting paths are at distance at most three, using one path
+incidence on either side of at most one edge of \(F\). All supports
+were fixed in advance, so failure at \(v\) depends only on independent
+hole variables within distance four. Joining failures at distance at
+most eight gives event degree plus one at most
+\(N^{8(T+2)}\le N^{24T}\), by iterating the closed neighbourhood bound.
+The symmetric local lemma applies, since \(pB/64\ge2dL\), \(L\ge\log N\)
+and
+\[
+ 12N^{24T}e^{-pB/64}\le12N^{(24/64-2)d}<1 .
+\]
+
+\subsection*{Iteration and completion}
+
+Fix a successful outcome and shift the proposals kept. If \(m\ge B/2\),
+at least \(pm/4\) holes of \(X\) move, so the new number of holes
+in \(U_v\) is at most
+\[
+ m-pm/4+pB/16\le m-pB/16 .
+\]
+A path with both ends in \(U_v\) contributes to both changes. If
+\(m<B/2\), the new number is below \(B/2+pB/16<B\). Thus a count
+below \(B\) stays below \(B\), while every count still at least \(B\)
+decreases by at least \(pB/16\).
+
+Keep \(F\) fixed and rebuild the path laws for the new maximum partial
+colouring after every round. After at most \(\lceil16N/(pB)\rceil+1\)
+rounds all counts are below \(B\). Use \(B\) fresh colours on the holes
+in reverse vertex order, avoiding the colours of later out-neighbours
+in \(F\). This separates the ends of every arc of \(F\) on holes.
+Every directed cycle uses such an arc if it lies among the holes, so
+each new class is acyclic. The total is at most \(k+B=K_0+2B\),
+proving \eqref{eq:one}.
+
+\section{The gap, other degree parameters and obstructions}\label{sec:gap}
+
+\subsection*{Reducing the two bounds together}
+
+Suppose \(g\ge1\) and \(N>100g\). We seek one acyclic set meeting
+every clique of order \(W\). Two intersecting \(W\)-cliques have union
+in the closed out-neighbourhood of any common vertex, so their
+intersection has size at least \(2W-N=N-2g\). Two cliques each meeting
+a third therefore share at least \(W-2g=N-3g>0\) vertices of the
+third. Intersection is an equivalence relation on the \(W\)-cliques,
+and the unions of different classes are disjoint.
+
+Each class has common intersection of size at least \(N-2g\).
+We give the intersection argument used in King's clique transversal
+method \cite{Kin11}. For any nonempty family of \(W\)-cliques with
+union \(U\) and intersection \(A\),
+\[
+ |U|+|A|\ge2W .
+\]
+There is equality for a single clique. On adjoining a clique \(S\),
+the set \(A\cup(S\cap U)\) is a clique, since each member of \(U\)
+belongs to a previous clique containing \(A\). Hence
+\[
+ |A\setminus S|\le W-|S\cap U|=|S\setminus U|,
+\]
+which proves the inequality by induction. Within an equivalence class,
+if the current intersection has size at least \(N-2g\), the next clique
+misses at most \(g\) of its vertices, by comparison with any previous
+clique. Thus the enlarged family still has nonempty intersection.
+Its union lies in a closed out-neighbourhood of size at most \(N\),
+so the inequality restores the lower bound \(2W-N=N-2g\).
+
+Keep \(N-2g\) candidates in each common intersection. Each candidate
+has \(W-1\) out-neighbours in a clique of its own class and thus at most
+\(g\) outgoing arcs to other parts. Since \(N-2g>98g\), the acyclic
+transversal lemma of Section~\ref{sec:prob} applies. If there are no
+\(W\)-cliques, start with the empty set. Extend the transversal to an
+inclusion-maximal acyclic set. Every vertex outside has both an
+in-neighbour and an out-neighbour in the set, as otherwise it could be
+added. Deletion therefore reduces the out-degree bound and the clique
+bound each by one, at the cost of one colour.
+
+Repeat until the digraph is empty or the degree parameter has reached
+\(N'=\min\{N,100g\}\). The gap between the bounds stays fixed and
+\(K_0\) drops by one at each step. If a remainder survives, apply
+\eqref{eq:one} with parameters \(N',N'-g\) and give the deleted sets
+distinct fresh colours. The cost of the deletions exactly compensates
+for the drop in \(K_0\). If the digraph empties earlier, the deletions
+alone use at most \(N-N'\le K_0\) colours. For \(N\le100g\) no
+deletion is needed. This proves Theorem~\ref{thm:one}, since
+\(2B(100g)=O(g^{3/4}\log(2g))=o(g)\).
+
+\subsection*{The smaller degree at each vertex}
+
+Put \(\delta=\Delta_{\min}(D)\). Write \(J(D)\) for the largest order
+of a set partitioned into cliques \(A,B\) with all arcs from \(A\) to
+\(B\) present. Reverse arcs are allowed and a part may be empty.
+Thus \(W(D)\le J(D)\le2W(D)\).
+
+We recall the reduction of Kawarabayashi and Picasarri-Arrieta
+\cite[Proposition~8.3]{KP24}. Set
+\[
+ X=\{v:d^+(v)\le\delta\},\qquad Y=V(D)\setminus X .
+\]
+Keep \(D[X]\), reverse \(D[Y]\), and between the parts keep only the
+arcs from \(X\) to \(Y\), completing each to a digon. In the resulting
+digraph the out-neighbourhoods on \(X\) are the old out-neighbourhoods,
+and those on \(Y\) are the old in-neighbourhoods. The maximum out-degree
+is at most \(\delta\). A clique meets \(X,Y\) in two cliques of \(D\)
+with all arcs from the first to the second, so its order is at most
+\(J(D)\). A colouring of this digraph works on \(D\). A cycle crossing
+the partition uses an arc from \(X\) to \(Y\), whose ends have different
+colours, and acyclicity within either part is preserved by reversal.
+
+Consequently the conclusion of Theorem~\ref{thm:one}, including the gap
+refinement, holds for \(D\) with
+\begin{equation}\label{eq:join}
+ N=\delta+1,\qquad W=\min\{\delta+1,J(D)\}.
+\end{equation}
+For oriented graphs \(J(D)\le2\), giving
+\[
+ \vec{\chi}(D)\le\frac{\delta}{2}
+      +O\bigl((\delta+1)^{3/4}\log(\delta+2)\bigr).
+\]
+Since \(\delta\le\Delta^+\), for every fixed \(0<\varepsilon<1/2\)
+and sufficiently large \(\Delta^+\) this gives
+\[
+ \vec{\chi}(D)\le(1-\varepsilon)\Delta^+\le\Delta^+-2 .
+\]
+These are the two assertions requested in \cite[Problems~8 and~9]{KP26}.
+
+Also \(\delta\le\tD\), so the oriented estimate gives the asymptotic
+half bound for the geometric mean. More generally, writing
+\(P=\tD+1\) and \(S=P^{3/4}\log(P+1)\), \eqref{eq:join} gives
+\[
+ \vec{\chi}(D)\le (P+W(D))/2+O(S)
+ \quad\text{whenever}\quad
+ J(D)-W(D)\le\tD-\delta+O(S).
+\]
+Indeed \(\delta+1+J(D)\le P+W(D)+O(S)\), and \(B(\delta+1)=O(S)\).
+This includes \(W(D)=O(S)\) since \(J(D)\le2W(D)\).
+Independently, \eqref{eq:one} gives the same estimate whenever
+\(\min\{\Delta^+,\Delta^-\}\le\tD+O(S)\), by taking \(N\) one
+larger than this smaller global maximum.
+
+\subsection*{A split-clique obstruction}
+
+As observed in \cite[Section~8]{KP24}, specializing the construction in
+the proof of \cite[Theorem~12]{Pic23}
+to a bidirected clique of order \(2t\), where \(t\ge2\). In each of
+\(2t\) copies take two cliques \(A_i,B_i\) of order \(t\) and all arcs
+\(A_i\to B_i\). Between copies put all arcs \(B_i\to A_j\) for
+\(i\ne j\), and no others. The out-degree on \(A_i\) and the in-degree
+on \(B_i\) are \(2t-1\), and the opposite degrees are at least as
+large. All digons lie within individual cliques. Hence
+\(\delta=2t-1\) and \(W(D)=t\).
+
+In a colouring with \(2t-1\) colours the two cliques of each copy
+would share a colour. Choosing one such colour in each copy gives two
+copies with the same choice, yielding a monochromatic directed cycle
+through \(A_i,B_i,A_j,B_j\) in order. Conversely, use disjoint palettes
+of size \(t\) on the two sides and reuse them across copies. This gives
+\[
+ \vec{\chi}(D)=2t=\frac{\delta+1+W(D)}2+\frac t2 .
+\]
+Thus the smaller degree at each vertex cannot be paired with the
+bidirected clique number in the midpoint bound, even with a sublinear
+error.
+
+\subsection*{Why the arrows must agree in direction}
+
+On five vertices \(x,y,z,u,w\), take the triangle
+\(x\to y\to z\to x\), the digons \(xu,yu\) and the arc \(y\to w\).
+Give \(z,u,w\) a single colour and leave \(x,y\) uncoloured. Every
+triple in \(\{x,y,z,u\}\) contains a cycle, so this partial
+one-colouring is maximum. The unique coloured out-neighbour of \(x\)
+and the unique coloured in-neighbour of \(y\) are both \(u\). These
+are smaller sides, breaking the tie at \(x\) outwards. Either shift
+alone is valid. Although \(x,y\) lack a digon, shifting both and
+uncolouring \(u\) produces the monochromatic triangle \(xyz\).
+
+This example also has \(\min\{\Delta^+,\Delta^-\}=2<\tD=\sqrt6\).
+In the directed triangle blowup with successive part sizes \(1,2,3\),
+the degree pairs are \((2,3),(4,2),(3,4)\), respectively. Thus
+\(\min\{\Delta^+,\Delta^-\}=4>\tD=\sqrt{12}\).
+The two degree parameters are incomparable. The five-vertex obstruction
+concerns the double shift itself.
+
+\section{Large cliques in the rounding problem}\label{sec:cores}
+
+We now prove \eqref{eq:floor}. Assume \(\tD(D)\le N-1\) and
+\(W(D)\le W\). Put \(E=\lceil g/2\rceil\) and \(k=N-E\). If \(E=0\),
+each vertex has a degree at most \(N-1\) on some side, so greedy
+insertion gives the result. Suppose \(1\le g\le N^{1/1000}\) and
+take a counterexample of minimum order among induced subdigraphs,
+again denoted by \(D\). Both degrees of each vertex are at least \(k\).
+Otherwise, after colouring the digraph with that vertex deleted, we
+could insert it by avoiding the colours on its smaller side. Therefore
+\[
+ N-E\le d^\pm(v)\le\frac{(N-1)^2}{N-E}
+       =N-1+(E-1)+\frac{(E-1)^2}{N-E}\le N-1+E
+\]
+for large \(N\). We need a more precise estimate for the average of
+the two degrees. Expanding
+\((d^+(v)-(N-E))(d^-(v)-(N-E))\ge0\) gives
+\[
+\begin{aligned}
+ d^+(v)+d^-(v)&\le N-E+\frac{(N-1)^2}{N-E},\\
+ \frac{d^+(v)+d^-(v)}2&\le N-1+\epsilon,
+ &\epsilon&=\frac{(E-1)^2}{2(N-E)} .
+\end{aligned}
+\]
+
+For Sections~\ref{sec:cores}--\ref{sec:finish} take
+\[
+\begin{gathered}
+ \eta=\frac1{100(g+1)},\qquad K=\lfloor N^{1/10}\rfloor,\qquad
+ Q=K^{1/2},\qquad L=K^{1/10},\\
+ b=\lfloor K^{1/4}\rfloor,\qquad A=\lceil N/K^2\rceil,\qquad
+ p=K^{-1/8}.
+\end{gathered}
+\]
+All estimates are uniform in \(1\le g\le N^{1/1000}\) and the order of
+\(D\). In particular \(N=\Theta(K^{10})\), \(g=O(K^{1/100})\),
+\(\eta^{-1}=O(K^{1/100})\) and \(\epsilon=o(\eta)\).
+
+We shall colour the exterior of a collection of disjoint large cliques,
+then place the colours with few choices, and finally fill the remaining
+positions. If a clique receives many arcs from vertices of a single
+colour, forbidding this colour at their heads can leave too few places
+for it. The average degree estimate lets us choose the less costly
+direction separately at each clique. We must then account for exterior
+vertices important to two cliques and for cycles through positions
+filled simultaneously in different cliques.
+
+\subsection*{Choosing a direction and grouping exterior vertices}
+
+Repeatedly extract a largest clique of the remaining digraph while its
+order is at least \(N-K\). Denote the extracted cliques by \(C_i\) and
+the remainder by \(R_0\). We suppress the index \(i\) in calculations
+at a single clique. Write \(|C_i|=N-s\), so \(g\le s\le K\). Each
+member has \(N-s-1\) neighbours in each direction inside \(C_i\), and
+hence between \(s-E\) and \(s+E\) neighbours in each direction outside it.
+
+Choose one direction, \emph{incoming} or \emph{outgoing}, for each
+\(C_i\) so that the number of external incidences in that direction is
+at most \((s+\epsilon)|C_i|\). This is possible by summing the bound
+on the half-sum of degrees. At \(v\in C_i\) we charge an incidence to
+\(x\notin C_i\) if \(x\to v\) in the incoming case or \(v\to x\) in
+the outgoing case. We say that \(x\) \emph{covers} \(v\), and write
+\(d_i(v)\) for the number of charged incidences at \(v\).
+
+Let \(H_i\) consist of the vertices of \(R_0\) covering at least
+\((1-\eta)N\) members of \(C_i\). For \(h=|H_i|\), counting incidences
+gives
+\[
+ (1-\eta)Nh\le(s+\epsilon)|C_i|,\qquad
+ h\le\frac{s+\epsilon}{1-\eta}.
+\]
+In fact \((1-\eta)h\le s\), since \((1-\eta)h-s\) is an integer
+multiple of \(\eta\) and \(\epsilon<\eta\). As
+\(2(1-\eta)N>N-1+E\), a vertex belongs to at most one \(H_i\) of
+each direction. Call a vertex belonging to two of the sets \emph{shared}.
+
+For a shared vertex \(x\in H_i\cap H_j\), let \(C_i\) be incoming
+and \(C_j\) outgoing. Reserve unused vertices \(v_i\in C_i\) and
+\(v_j\in C_j\) such that
+\[
+ v_i\not\to x,\qquad x\not\to v_j,\qquad
+ v_i\not\to v_j,\qquad v_j\not\to v_i .
+\]
+Indeed \(x\) receives from at least \((1-\eta)N\) vertices of \(C_j\)
+and sends to as many of \(C_i\). Thus each of the first two conditions
+excludes at most \(\eta N+E\) positions in the relevant clique.
+At most \(O(K)\) positions per clique have already been used, since
+\(h\le s/(1-\eta)\). After choosing \(v_i\), its at most \(2(K+E)\)
+neighbours outside \(C_i\) exclude only that many further choices for
+\(v_j\). Make the three vertices a single group. It is acyclic in the
+order \(v_j,x,v_i\). Count \((x,v_i)\) as a match at \(i\) and
+\((x,v_j)\) as a match at \(j\).
+
+At each \(i\) extend these matches to a maximal matching of pairs
+lacking a digon between \(H_i\) and \(C_i\). Let \(t\) be its total
+size. Then take a maximal matching of pairs lacking a digon within
+the unused part of \(H_i\), of size \(u\). By the second maximality the
+\(h-t-2u\) remaining vertices there form a clique. By the first they
+form digons with every one of the \(N-s-t\) unused vertices of \(C_i\).
+All these vertices were present when \(C_i\) was extracted. Since it
+was a largest clique then,
+\[
+ (h-t-2u)+(N-s-t)\le N-s,\qquad
+ h-t-2u\le t,\qquad h/2\le t+u\le h .
+\]
+
+The unused part \(V_i\) of \(C_i\) is its \emph{core}, and its
+vertices are \emph{positions}. The pairs of the two matchings and
+the unmatched singletons of \(H_i\) form the family of groups at
+\(i\), where each shared pair denotes its entire triple. Every group
+is acyclic. The distinct groups across the families partition the
+vertices of \(\bigcup_i H_i\) together with the used members of the
+cliques. We shall give each group one colour, distinct within each
+family, and exclude the family colours from its core.
+
+\subsection*{How many colours may a core omit?}
+
+Write
+\[
+\begin{aligned}
+ n&=|V_i|=N-s-t, & f&=h-u,\\
+ \ell&=s+t+u-h,  & m&=k-f-n=\ell-E .
+\end{aligned}
+\]
+The family has \(f\) groups, so the core will have \(n+m\) colours
+for \(n\) positions. Since \(s-h/2\le\ell\le s\),
+\[
+\begin{aligned}
+ m&\ge\left(1-\frac1{2(1-\eta)}\right)s-\frac{g+1}{2}\\
+  &\ge-\frac12-\frac{\eta g}{2(1-\eta)}>-1 .
+\end{aligned}
+\]
+Thus \(m\ge0\) by integrality, and exactly \(m\) colours may be
+omitted. There need not be a spare colour. For example,
+\(s=h=g=2\), \(t=1\), \(u=0\) give \(m=0\).
+
+Put \(r=s-(1-2\eta)h\). The quantity \(r\) bounds the incidence
+contribution left after accounting for \(H_i\), up to a small error.
+We have \(0\le r\le\ell\) and
+\begin{equation}\label{eq:margin}
+\begin{aligned}
+ r-m&=E+2\eta h-t-u\le E-(1/2-2\eta)h,\\
+ (2-\eta)(m+1)-r
+ &\ge(1-\eta)s-g+1-\eta-\tfrac32\eta h\\
+ &\ge(1-3\eta)s-g+1-\eta>9/10 .
+\end{aligned}
+\end{equation}
+Indeed \(h\le s/(1-\eta)\) gives \(r\ge0\), and the first line,
+using \(t+u\ge h/2\), gives \(r\le m+E=\ell\). For the second
+line substitute \(m\ge s-h/2-E\) and use \(2E\le g+1\).
+Finally \(3h/2\le2s\), \(s\ge g\), and \((3g+1)\eta<1/10\).
+The strict margin in \eqref{eq:margin} will be used even when \(m=0\).
+
+\subsection*{Sampling positions}
+
+The \emph{cross degree} of a position \(v\in V_i\) counts charged
+incidences at \(v\) from vertices of other cores in the direction
+chosen at \(i\). Let \(U_i\) be the set of positions of cross degree
+at most \(L\), and \(X_i\) the sum of the cross degrees over \(V_i\).
+The core is of \emph{type I} if \(|U_i|\ge(1-\eta/4)N\) and of
+\emph{type II} otherwise. At a type II core,
+\(n=N-O(K)\) and \(K=o(\eta N)\), so at least \(\eta N/8\) positions
+have cross degree greater than \(L\). In particular
+\begin{equation}\label{eq:cross}
+ X_i\ge\eta NL/8 .
+\end{equation}
+For type I, discarding at most \(\eta N/4\) vertices of \(C_i\), each
+with \(d_i(v)-s\ge-E\), gives
+\[
+ \sum_{v\in U_i}(d_i(v)-s)
+ \le\epsilon N+E\eta N/4\le N/200 ,
+\]
+where \(E\eta\le1/200\) and \(\epsilon=o(1)\). For a full core of
+either type, discarding \(t=O(K)\) vertices in the same way gives
+\[
+ \sum_{v\in V_i}d_i(v)\le sn+\epsilon N+Et\le(s+1/16)n .
+\]
+
+Sample each position of each type I set \(U_i\) independently with
+probability \(p\), writing \(F_i\) for the sample. For \(x\in R_0\)
+put
+\[
+ a_x=\sum_i\bigl(|N^+(x)\cap C_i|+|N^-(x)\cap C_i|\bigr),
+ \qquad z=\eta pN/100 ,
+\]
+where the sum runs over all extracted cliques. We may impose all the
+following conditions.
+\begin{enumerate}
+\item The size of \(F_i\) and each of the counts
+\(|F_i\cap N^\pm(x)|\) for \(x\in R_0\) differ from their means
+by at most \(z\).
+\item Every \(x\in R_0\) with \(a_x\ge Q\) is adjacent in either
+direction to at most \(2pa_x\) distinct sampled positions in total.
+\item At each sample, \(\sum_{v\in F_i}(d_i(v)-s)\le pN/50\).
+\end{enumerate}
+
+For a count in (i), the two-sided failure probability is at most
+\(2e^{-z^2/(2N)}\). Indeed, a centred summand \(Y\) lies in
+\([-1,1]\), so the chord inequality gives
+\(\EE e^{tY}\le\cosh t\le e^{t^2/2}\), the last inequality by the
+power series. Multiply over at most \(N\) independent summands and
+apply Markov's inequality at \(t=\pm z/N\). In (ii) the mean is
+at most \(pa_x\), giving failure probability at most
+\(\exp(-(2\log 2-1)pa_x)\) by \eqref{eq:tails}. In (iii) the mean
+is at most \(pN/200\) and the absolute value of each centred summand
+is at most \(E\). Apply the first estimate after scaling by \(E\),
+using a deviation of \(pN/100\) before scaling. The failure bound is
+\(2\exp(-p^2N/(20000E^2))\). All these bounds are smaller than every
+fixed inverse power of \(N\), since \(\eta^2p^2N\), \(pQ\) and
+\(p^2N/E^2\) grow at least as positive powers of \(N\).
+
+\subsection*{Dependencies in the three sampling steps}
+
+The same dependency estimate applies here and to the independent
+samplings in Sections~\ref{sec:outside} and~\ref{sec:scarce}. A closed
+ball of radius \(j\) in the underlying graph has at most \((3N)^j\)
+vertices, by the degree bounds. Index each core by a fixed member,
+each vertex trial or vertex test by its vertex, each list-entry trial
+by its position, and each core test by its core index. Omit a test
+involving a core and an exterior vertex if the neighbourhood intersection
+is necessarily empty. Otherwise the vertex is within distance two of
+the index.
+
+There are at most \(8N^3\) tests at an index in each step. Indeed a
+clique has at most \(3N^2\) external neighbours and there are at most
+\(N\) colours. The trials for a test lie within distance three of
+its index. They concern neighbours of a vertex, members or neighbours
+of a clique, or positions across one cross arc from a position of
+the clique. All sets, colours and lists chosen before that step are
+fixed. Tests sharing a trial thus have indices within distance six.
+The dependency degree plus one is at most \(8N^3(3N)^6\). The symmetric
+local lemma gives the required outcome here and applies to the
+analogous failure bounds below, independently of the order of \(D\).
+
+\subsection*{Coverage of a sample}
+
+Write \(M_i=|F_i|\). By (i),
+\(M_i\ge(1-\eta/4)pN-z\ge(1-\eta/3)pN\).
+By (iii) the number of charged incidences on \(F_i\) is at most
+\(sM_i+pN/50\le(s+1/16)M_i\).
+A vertex \(x\in H_i\) misses at most \(\eta N\) members of \(C_i\).
+Subtracting the two estimates in (i) bounds its sample misses by
+\(\eta pN+2z\le2\eta M_i\). Thus it covers at least
+\((1-2\eta)M_i\) sampled positions. A vertex \(x\in R_0\setminus H_i\)
+covers at most \((1-\eta/2)M_i\), since
+\[
+ \frac{1-\eta+\eta/100}{1-\eta/3}\le1-\eta/2 .
+\]
+
+A whole group outside family \(i\) covers at most \((1-\eta/3)M_i\)
+positions of \(F_i\). If it has just one vertex \(x\) in \(R_0\),
+then \(x\notin H_i\), since a shared vertex belongs to both families
+through the same group. Each of its at most two clique partners
+covers at most \(K+E=o(\eta M_i)\) positions. The only other case
+is a pair of members of \(H_j\) matched to each other, with \(j\ne i\).
+Both were left unmatched by the first maximal matching, hence form
+digons with every unused member of \(C_j\). Since there are \(N-O(K)\)
+such members, each has just \(O(K)\) neighbours in either direction
+outside \(C_j\). This proves the asserted bound for these pairs as well.
+
+\section{Colouring outside the cores}\label{sec:outside}
+
+At a type I core, say that a colour covers a position of \(F_i\) if
+an already coloured vertex outside all cores has that colour and covers
+the position. Ignore the groups of family \(i\) in this definition.
+Call a colour \emph{heavy} if it covers at least \(M_i-b\) positions.
+Our aim is to leave at most \(m_i\) heavy colours at every type I core.
+These are the colours for which even a short list of available positions
+may be hard to find.
+
+The total coverage, counting each position once for each colour covering
+it, is at most \((r_i+1/16)M_i\). Indeed, at least
+\((1-2\eta)h_iM_i\) of the at most \((s_i+1/16)M_i\) charged
+incidences come from the ignored vertices in \(H_i\).
+This bound also holds if we count all contributing incidences, including
+several of the same colour at one position.
+
+\subsection*{Vertices with few incidences with the cliques}
+
+First colour \(R_1=\{x\in R_0:a_x<Q\}\), which is disjoint from all
+\(H_i\). By the stopping rule for clique extraction, \(D[R_1]\) has
+clique number at most \(N-K\), and its degrees are at most \(N-1+E\).
+Use Theorem~\ref{thm:one} with parameters \(N+E,N-K\). Its gap
+refinement and monotonicity of \(B\) give at most
+\[
+ N+E-\lfloor(K+E)/2\rfloor+2B(100(K+E))
+       \le N-\lfloor K/4\rfloor
+\]
+colours for large \(N\), since \(E=o(K)\) and \(B(100(K+E))=o(K)\).
+There are at least \(\lfloor K/4\rfloor-E\ge K/6\) fresh colours in
+\([k]\).
+
+We recolour a small subset of \(R_1\) to remove colours that cover
+many positions by single incidences. Select each vertex of \(R_1\)
+independently with probability \(K/(100N)\). Require the following.
+\begin{enumerate}
+\item Every vertex has at most \(K/20\) selected out-neighbours.
+\item In each \(F_i\), fewer than \(M_i/2\) positions are covered by
+a selected vertex.
+\item For each \(F_i\) and each original colour, suppose at least
+\(\eta M_i\) positions have exactly one vertex of that colour in
+\(R_1\) covering them. At least \(b+1\) of these positions must have
+that unique vertex selected.
+\end{enumerate}
+
+For (i) the mean is at most \((N-1+E)K/(100N)\le K/90\), and
+\eqref{eq:tails} gives an exponentially small tail in \(K\). For (ii),
+at most \((K+E)M_i\) vertices can contribute, each covering fewer
+than \(Q\) positions. Their expected number selected is at most
+\((K+E)KM_i/(100N)=o(M_i/Q)\), whereas failure needs at least
+\(M_i/(2Q)\) selections.
+
+For (iii), at least \(\eta M_i/Q\) distinct vertices witness uniqueness,
+since one vertex witnesses fewer than \(Q\) positions. Different
+witnesses for the same colour account for disjoint positions. The
+expected number of selected witnesses is at least
+\[
+ \frac{K}{100N}\frac{\eta M_i}{Q}
+ \ge\frac{\eta(1-\eta/3)}{100}K^{3/8}.
+\]
+This is at least a constant times \(K^{3/8-1/100}\), and eventually
+exceeds \(2(b+1)\). Thus in all three cases \eqref{eq:tails} gives
+failure probabilities smaller than every fixed inverse power of \(N\).
+The dependency estimate of Section~\ref{sec:cores} supplies the selection.
+Recolour the selected vertices in any order using fresh colours,
+avoiding the colours on already recoloured out-neighbours. Condition
+(i) leaves a choice at each step. The resulting fresh classes are
+acyclic, and the original classes have only lost vertices.
+
+No fresh colour is heavy by (ii) and \(b=o(M_i)\). An original colour
+that is heavy after recolouring covered at least \(M_i-b\) positions
+beforehand and had fewer than \(\eta M_i\) uniquely covered positions.
+Otherwise (iii) would have removed its coverage at \(b+1\) or more
+positions. It therefore accounted for at least
+\(2(M_i-b)-\eta M_i\) original incidences. If there were \(m_i+1\)
+such colours, they would account for at least
+\[
+ (2-\eta)(m_i+1)M_i-2(m_i+1)b
+     >(r_i+1/16)M_i
+\]
+by \eqref{eq:margin}, since \(2(m_i+1)b=O(Kb)=o(M_i)\).
+This proves the required bound on heavy colours.
+
+\subsection*{The remaining single vertices}
+
+Colour the remaining vertices of \(R_0\setminus\bigcup_i H_i\) one at
+a time. For \(x\), choose the side on which it has more neighbours
+in the union of the \(C_i\), breaking ties arbitrarily. Avoid the
+colours on already coloured neighbours on that side, inserting a sink
+or a source in its class. All the \(C_i\) are still uncoloured, so
+at least
+\[
+ k-(N-1+E-a_x/2)\ge a_x/2-2E
+\]
+choices remain, with \(a_x\ge Q\).
+
+Consider a sample touched by \(x\), suppressing its index. Only if
+there are already \(m\) heavy colours can one assignment violate the
+bound. In this case all other colours together cover, with multiplicity,
+at most
+\[
+ (r+1/16)M-m(M-b)\le(E+1/16)M+mb
+\]
+positions, using \(r-m\le E\). Since \(x\) covers at most
+\((1-\eta/3)M\) positions, any colour becoming heavy must already
+cover at least \(\eta M/3-b\). Thus the sample forbids at most
+\[
+ \frac{(E+1/16)M+mb}{\eta M/3-b}
+       \le\frac{4(E+1)}{\eta}
+\]
+choices for large \(N\), as \(mb=o(M)\) and \(b=o(\eta M)\).
+This argument includes \(m=0\). At most \(2pa_x\) samples are touched
+by the second sampling condition of Section~\ref{sec:cores}. Together
+they forbid \(o(a_x)\) choices, since
+\[
+ p(E+1)/\eta=O(K^{-1/8+2/100})=o(1).
+\]
+As \(E=o(Q)\), a choice remains.
+
+\subsection*{The groups}
+
+Give each distinct group one colour, avoiding all colours already used
+by groups of any family to which it belongs. For an unshared group of
+family \(i\), use the outgoing side of its members if \(C_i\) is
+incoming and the incoming side otherwise. Each member in \(H_i\) has
+at least \((1-\eta)N\) neighbours on that side inside \(C_i\).
+There are at most two such members and at most one clique member,
+so the number of neighbours to consider outside \(C_i\) is at most
+\[
+ 2(\eta N+E)+K+E .
+\]
+For a shared triple use the outgoing side. The exterior vertex sends
+at least \((1-\eta)N\) arcs to the incoming clique, and each clique
+member has at most \(K+E\) external out-neighbours. The number to
+consider outside the two cliques is at most \(\eta N+E+2(K+E)\).
+
+Avoid the colours of all these earlier neighbours. Distinctness within
+at most two families costs \(O(K)\) more colours and handles earlier
+vertices inside the group's own cliques. The group itself is acyclic.
+For the outgoing choice there is no arc from it to an earlier member
+of its new colour, and for the incoming choice there is none from
+such a member to the group. Thus no monochromatic cycle is created.
+
+At its own one or two families the group is ignored in counting heavy
+colours. At every other sample the group coverage bound from
+Section~\ref{sec:cores} gives the same cost of at most \(4(E+1)/\eta\)
+colours per sample as for a single vertex. Each exterior member belongs
+to some \(H_i\), so \(Q\le a_x\le2(N+E)\). There are at most two
+exterior members and at most two clique members, each of the latter
+having at most \(2(K+E)\) external neighbours. Thus at most
+\(8p(N+E)+4(K+E)\) other samples are touched, and the total additional
+cost is \(o(N)\). Since \(2\eta<1/2\), \(K+E=o(N)\) and \(k=N-E\),
+we can maintain the bound on heavy colours throughout.
+
+\section{Assigning scarce colours}\label{sec:scarce}
+
+Remove the \(f_i\) family colours from each core's palette, leaving
+\(n_i+m_i\) colours. A remaining colour is \emph{available} at a
+position if no already coloured vertex covering that position has the
+colour. Any coloured vertex in the same clique has a colour excluded
+from further use there.
+
+\subsection*{Adding positions simultaneously}
+
+Consider a batch of new positions, each given an available colour.
+An incoming position has no monochromatic arc from the earlier
+vertices, and an outgoing one has no monochromatic arc to them.
+Within the batch forbid monochromatic arcs from outgoing to incoming
+positions, and require each colour to be acyclic separately on positions
+of each direction. Indeed, in the order
+\[
+ \bigl(\text{outgoing positions},\ \text{earlier vertices},\
+                 \text{incoming positions}\bigr)
+\]
+all permitted monochromatic arcs between blocks go backwards. A
+monochromatic cycle would have to lie in one block. We use this rule
+each time we add a batch to a colouring already fixed.
+
+\subsection*{Type I cores}
+
+Measure availability on \(F_i\). For colours in the remaining palette,
+unavailability there is exactly the coverage counted in
+Section~\ref{sec:outside}, since all colours of the ignored family
+have been removed. Call a colour \emph{scarce} if it has fewer than
+\(A\) available positions in \(F_i\). With indices suppressed,
+\(M\ge(1-\eta/3)pN\) and \(A=\Theta(K^8)\), so
+\[
+ KA/M=O(K^{-7/8})=o(1).
+\]
+By the coverage bound the number of scarce colours is at most
+\[
+ \frac{(r+1/16)M}{M-A}\le \ell+1/16+O(KA/M),
+\]
+hence at most \(\ell\) by integrality. Colours with fewer than \(b\)
+available positions are both scarce and heavy. There are at most
+\(m\) of them. Omit \(m\) colours, first all those with fewer than
+\(b\) positions, then as many other scarce colours as possible, then
+any others needed. At most \(\ell-m=E\) scarce colours remain.
+For each of them fix a list of \(b\) available positions in \(F_i\).
+For each retained nonscarce colour fix a set of \(A\) available
+positions there.
+
+Our choices from the short lists must leave enough positions for
+the other colours and for the type II cores. Retain each scarce list
+entry independently with probability \(p\), using distinct trials for
+the same position on different lists. Impose the following conditions.
+\begin{enumerate}
+\item Each list retains between \(pb/2\) and \(2pb\) entries.
+\item At each fixed set of \(A\) positions, at most \(A/4\) charged
+cross incidences have retained entries as opposite ends.
+\item At each type II core, at most \(X_i/2\) charged cross incidences
+have retained entries as opposite ends.
+\end{enumerate}
+In (ii) and (iii), count an opposite end once per retained entry
+there. In (i), \(pb=\Theta(K^{1/8})\). The expectation in (ii) is
+at most \(pEAL=o(A)\), since every position in the set has cross
+degree at most \(L\), each opposite end lies on at most \(E\) lists,
+and \(pEL=O(K^{-1/40+1/100})\). The expectation in (iii) is at most
+\(pEX_i=o(X_i)\). A single entry trial has weight at most \(2(K+E)\)
+in either sum, by the two external degree bounds on its position.
+We use both directions here because the charge is determined at the
+other end of the arc. The quantities \(pb,A/K,X_i/K\) grow at least
+as positive powers of \(N\), using \eqref{eq:cross} for the last.
+Thus \eqref{eq:tails} gives failure probabilities smaller than every
+fixed inverse power of \(N\), and the dependency estimate of
+Section~\ref{sec:cores} gives all three conditions.
+
+Truncate each retained list to \(b'=\lfloor pb/2\rfloor\) entries.
+Make these lists the parts of a digraph on the entries. Put a digon
+between entries on distinct lists denoting the same position. For
+entries of the same colour in different cores, use the following
+rules.
+\begin{enumerate}
+\item Between outgoing positions keep the original arcs.
+\item Between incoming positions reverse the original arcs.
+\item For each original arc from an outgoing to an incoming position
+put a digon. Ignore arcs in the other direction between the two types
+of positions.
+\end{enumerate}
+The out-degree of an entry is at most \(E+L\). At most \(E\) lists
+contain its position. Each outgoing arc to another core under these
+rules uses a charged cross incidence at that position, and an opposite
+end occurs on at most one list of that colour. In particular, the
+mixed arc in (iii) is charged at both ends. Since
+\[
+ b'=\Theta(K^{1/8}),\qquad L=K^{1/10},\qquad E=O(K^{1/100}),
+\]
+eventually \(b'\ge16(E+L)\) and \(b'\ge3\). Apply the acyclic
+transversal lemma of Section~\ref{sec:prob}.
+
+The selected entries occupy distinct positions, with at most one
+placement of each colour per core. A monochromatic cycle on outgoing
+positions would persist in the list digraph, one on incoming positions
+would be reversed, and a forbidden mixed arc would give a digon.
+Thus the placements obey the rule for adding a batch. Each retained
+nonscarce colour at type I still has at least
+\(A-A/4-E\ge A/2\) available unfilled positions. Condition (ii)
+bounds the losses through cross incidences, and at most \(E\) positions
+were filled in its own core.
+
+\subsection*{Type II cores}
+
+Here no colours have yet been omitted. Over the \(n+m\) colours the
+number of forbidden position-colour pairs is at most
+\[
+ (r+1/16)n-X_i/2 .
+\]
+Indeed, there are at most \((s+1/16)n\) charged external incidences
+on the full core. Each vertex of \(H_i\) misses at most \(\eta N\)
+positions, so it covers at least \((1-2\eta)n\) for large \(N\).
+These incidences involve family colours. In addition, at least half
+of the \(X_i\) cross incidences still have uncoloured opposite ends
+by (iii) of the sampling conditions. These two deductions are disjoint
+since \(H_i\subseteq R_0\).
+
+The number of colours with fewer than \(A\) available positions is
+therefore at most
+\[
+ \frac{(r+1/16)n-X_i/2}{n-A}
+ \le r+\frac1{16}-\frac{X_i}{2n}+O(KA/N)\le m .
+\]
+For the last step, \(r-m\le E\) by \eqref{eq:margin},
+\(KA/N=o(1)\), and \(X_i/n\ge\eta L/8\) by \eqref{eq:cross}.
+The ratio \(\eta L/(E+1)\) grows at least as a constant times
+\(K^{1/10-2/100}\). Omit all these colours and any others needed
+to omit exactly \(m\).
+
+\section{Finishing the cores and obtaining uniform coefficients}\label{sec:finish}
+
+Each core now has equally many unfilled positions and unused retained
+colours, say \(P_i=N-O(K)\) of each. Every position forbids at most
+\(K+E\le2K\) of these colours. Indeed, any coloured neighbour within
+\(C_i\) has a colour already removed from consideration, and the
+external degree in the chosen direction is at most \(K+E\). Each
+remaining colour has at least \(A/2\) available positions.
+
+\subsection*{Allowed bijections}
+
+There is an allowed bijection in each core. Every nonempty set of at
+most \(P_i-2K\) positions sees at least \(P_i-2K\) colours in the union
+of its lists. A larger set misses fewer than \(2K\) positions and thus
+sees every colour, since \(A/2>2K\).
+
+For completeness, the union criterion suffices by induction on the
+number of lists. The cases of zero and one list are immediate. If
+some nonempty proper subfamily has union of size equal to the size
+of the subfamily, solve it by induction and delete its union from all
+remaining lists. Testing any remaining subfamily together with the first
+one shows that the criterion persists. Otherwise choose any entry of
+one list, assign it and delete it from the others. The strict slack on
+each proper nonempty subfamily before deletion gives the criterion for
+the remaining lists, so induction again applies.
+
+\subsection*{Avoiding conflicts between cores}
+
+Choose a uniformly random allowed bijection independently in each
+core. For each pair of remaining positions \(x,y\) in different
+cores joined by an arc in at least one direction, and each colour
+\(a\) available at both, forbid the event
+\[
+ \mathcal E(x,y,a)=\{x\mapsto a,\ y\mapsto a\}.
+\]
+Join two events if they share a position or use the same colour in
+the same core. Each position has at most \(2(K+E)\le4K\) neighbours
+across the cores and at most \(N\) colours, so it occurs in at most
+\(4KN\) events. A given colour in a given core occurs in at most
+\(4KN\) events by counting the incident cross pairs. Counting the two
+positions and the two occurrences of the colour in their respective
+cores bounds the event degree by \(16KN\).
+
+The bijections within cores introduce dependencies. We verify the
+conditional estimate from Section~\ref{sec:prob} by two swaps.
+Fix \(\mathcal E(x,y,a)\) and condition on avoidance of any collection
+of its nonneighbours with positive joint avoidance probability. From
+a configuration having the event, swap \(x\) with another position in
+its core allowing \(a\) whose current colour is allowed at \(x\).
+There are at least
+\[
+ A/2-2K-1\ge A/3
+\]
+choices, since the current colours are distinct. Independently make
+the corresponding swap in the core of \(y\).
+
+Each changed assignment either uses \(x\) or \(y\), or assigns \(a\)
+in one of the two cores. Thus the swaps create no event in the
+conditioning collection. The new positions of \(a\) in the two cores
+identify both swap partners and hence recover the input configuration.
+The map from inputs together with their choices of swaps to outputs
+is injective. By uniformity the conditional probability of the event
+is at most \(9/A^2\). Since
+\[
+ KN/A^2\le K^5/N=o(1),
+ \qquad 4(9/A^2)(16KN+1)\le1
+\]
+for large \(N\), the conditional local lemma gives allowed bijections
+avoiding all the events simultaneously.
+
+These final placements separate equal colours within each core and
+on every adjacent pair in distinct cores. They therefore obey the
+rule for adding a batch in Section~\ref{sec:scarce}, just as the
+scarce placements did when they were added to the exterior. We have
+obtained a \(k\)-colouring, a contradiction. The argument allows
+any of the stages to be empty, including the case of no extracted
+cliques. This proves \eqref{eq:floor}.
+
+\subsection*{Uniformity in the gap}
+
+Fix \(0\le c<1/2\). Choose \(g_0\ge1\) so that
+\[
+ 2B(100g)+1\le(1/2-c)g\qquad(g\ge g_0).
+\]
+For these gaps, Theorem~\ref{thm:one} already gives, under the
+one-sided hypothesis,
+\[
+ \vec{\chi}(D)
+ \le N-\lfloor g/2\rfloor+2B(100g)
+ \le N-g/2+1+2B(100g)
+ \le N-cg\le N-\lfloor cg\rfloor .
+\]
+For \(0\le g<g_0\) assume \(\Delta_{\max}\le N-1\), so
+\(\tD\le N-1\). Take \(N\) above the maximum of the finitely many
+thresholds in \eqref{eq:floor} for these gaps. Then
+\(\lfloor cg\rfloor\le\lceil g/2\rceil\) gives \eqref{eq:uniform}
+also in this range. This completes the proof of
+Theorem~\ref{thm:floor}.
+
+\section{A uniform estimate for the geometric mean}\label{sec:geometric}
+
+Take \(P=\tD(D)+1\), \(N=\lceil P\rceil=\lceil\tD(D)\rceil+1\),
+\(W=W(D)\) and \(g=N-W\). The degrees in a clique give \(W\le P\le N\).
+Greedy insertion on a smaller side gives \(\vec{\chi}(D)\le N\).
+For \(g\ge1\) we prove
+\begin{equation}\label{eq:nonlinear}
+ \vec{\chi}(D)\le
+ \min\left\{\frac N2+W,\ \frac{W+\sqrt{W^2+8N^2}}4\right\}
+       +1+2B(200g).
+\end{equation}
+
+\subsection*{Two bounds}
+
+For the first term use the reduction of Section~\ref{sec:gap}.
+Since \(\Delta_{\min}(D)\le\tD(D)\) and \(J(D)\le2W\), we may use
+the upper bounds \(N\) and \(W'=\min\{N,2W\}\) in
+Theorem~\ref{thm:one} for the resulting digraph. Its gap \(N-W'\)
+is at most \(g\). If positive, the refinement gives the result since
+\(\lceil(N+W')/2\rceil\le N/2+W+1/2\). If zero, \(N\le N/2+W\)
+and the greedy bound suffices.
+
+For the second term write \(h=\vec{\chi}(D)\). If \(h\le(N+W)/2\),
+then \(h\le(W+\sqrt{W^2+8N^2})/4\), since
+\((2N+W)^2\le W^2+8N^2\). Otherwise \(h\ge2\). Take a smallest
+induced subdigraph of dichromatic number \(h\). Both degrees at each
+of its vertices are at least \(h-1\), since otherwise an
+\((h-1)\)-colouring after deleting that vertex would extend to it.
+The product of the two degrees is at most \((N-1)^2\), so both are
+at most \(M-1\), where
+\[
+ M=1+\left\lfloor\frac{(N-1)^2}{h-1}\right\rfloor .
+\]
+As \(h\le N\), we have \(M\ge N\). Also \(h-1\ge(N-1)/2\) and
+\(N-h<g/2\). Hence
+\[
+\begin{aligned}
+ M-N&\le \frac{(N-1)(N-h)}{h-1}\le g,\\
+ M-\frac{N^2}{h}
+ &\le 1+\frac{(N-1)^2}{h-1}-\frac{N^2}{h}
+  =\frac{(N-h)^2}{h(h-1)}\le1 .
+\end{aligned}
+\]
+The last inequality uses \(N-h\le h-1\). Thus the new gap \(M-W\)
+against the upper bound \(W\) lies in \([g,2g]\). Applying
+Theorem~\ref{thm:one} and using monotonicity of \(B\) gives
+\[
+ h\le\frac{M+W}2+\frac12+2B(200g)
+    \le\frac{N^2/h+W}2+1+2B(200g).
+\]
+On \(y>0\) the function \(y\mapsto y-(N^2/y+W)/2\) has derivative
+\(1+N^2/(2y^2)\ge1\) and positive zero
+\((W+\sqrt{W^2+8N^2})/4\). Thus \(h\) exceeds this zero by at most
+\(1+2B(200g)\), proving \eqref{eq:nonlinear}.
+
+\subsection*{The linear coefficient}
+
+Set \(x=W/N\) and \(f(x)=(x+\sqrt{x^2+8})/4\). The line \(1/2+x\)
+meets \(f\) in \([0,1]\) at \(x_0=(\sqrt{17}-3)/4\), since squaring
+\(2+3x=\sqrt{x^2+8}\) gives \(2x^2+3x-1=0\). As \(f(1)=1\), the
+chord from \(x_0\) to \(1\) has slope
+\[
+ \frac{1/2-x_0}{1-x_0}=\frac{9-\sqrt{17}}{16}=c_*>\frac3{10}.
+\]
+On \([x_0,1]\) the chord dominates \(f\) by convexity, since
+\(f''(x)=2/(x^2+8)^{3/2}>0\). To the left of \(x_0\) its extension
+dominates \(1/2+x\), since \(c_*<1\). Multiplying the line
+\(1-c_*(1-x)\) by \(N\) in \eqref{eq:nonlinear} gives
+\[
+ \vec{\chi}(D)\le N-c_*g+1+2B(200g).
+\]
+The error is \(o(g)\). For fixed \(0\le c<c_*\), take \(g\) large
+enough that \((c_*-c)g\ge2+2B(200g)\). Then the right-hand side is
+at most
+\[
+ N-cg-1=(1-c)N+cW-1\le(1-c)P+cW ,
+\]
+because \(0\le N-P<1\). For all smaller gaps, including zero,
+\eqref{eq:floor} applies once \(P\) is sufficiently large. In that case
+\[
+ \vec{\chi}(D)\le K_0
+   =\left\lceil\frac{P+W}{2}\right\rceil
+   \le\lceil(1-c)P+cW\rceil
+\]
+since \(W\le P\) and \(c<1/2\). This proves the corollary.
+
+\section*{Finite checks}
+
+The accompanying program \texttt{verify\_digraph\_reed\_half.py}
+examines all \(4{,}165\) labelled digraphs of orders one through four.
+Up to colour relabelling it enumerates all \(8{,}411\) maximum partial
+colourings with holes for positive palette sizes on these digraphs.
+It uses all available out-arrows to depth three, stopping on failure of
+the continuation test or exhaustion of extensions. The checks cover
+the backward counts, conflicts, simultaneous shifts and locality of
+dependencies, with \(23{,}361\) proposal patterns. Fixed branching is
+tested separately. A layered example with \(R>W\) and \(728\)
+prescribed mergers test local properties without assuming global
+maximality.
+
+Further examples include unequal triangle blowups, variants of the
+Paley tournament of order seven with added digons, bipartite
+orientations, pseudorandom digraphs and the split-clique obstruction.
+The program also checks simultaneous placements, shared triples,
+permutation swaps and finite parameter ranges in
+Sections~\ref{sec:disperse} and~\ref{sec:cores}--\ref{sec:geometric}.
+The exact arithmetic covers \(33{,}866\) pairs of a fixed conflict
+graph and a distinguished set, \(1{,}079{,}847\) core tuples and
+\(344{,}520\) geometric parameter triples. All \(15\) negative controls
+are rejected, including invalid double shifts, a directed triangle
+entirely on new recipients and a failed local lemma comparison.
+The probability estimates, uniform asymptotics and all general results
+are proved analytically.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{HKPP25}
+
+\bibitem[HM11]{HM11}
+A.~Harutyunyan and B.~Mohar,
+\emph{Strengthened Brooks' theorem for digraphs of girth at least three},
+Electronic Journal of Combinatorics \textbf{18} (2011), \#P195.
+
+\bibitem[HKPP25]{HKPP25}
+A.~Harutyunyan, K.~Kawarabayashi, L.~Picasarri-Arrieta, and
+G.~Puig i Surroca,
+\emph{\((\Delta-1)\)-dicolouring of digraphs},
+preprint, \href{https://arxiv.org/abs/2507.10266}{arXiv:2507.10266}, 2025.
+
+\bibitem[KP24]{KP24}
+K.~Kawarabayashi and L.~Picasarri-Arrieta,
+\emph{An analogue of Reed's conjecture for digraphs},
+preprint, \href{https://arxiv.org/abs/2407.05827}{arXiv:2407.05827}, 2024.
+
+\bibitem[KP26]{KP26}
+K.~Kawarabayashi and L.~Picasarri-Arrieta,
+\emph{Coloring digraphs with \(\Delta-b\) colors},
+preprint, \href{https://arxiv.org/abs/2607.06928}{arXiv:2607.06928}, 2026.
+
+\bibitem[Kin11]{Kin11}
+A.~D.~King,
+\emph{\href{https://doi.org/10.1002/jgt.20532}{Hitting all maximum cliques
+with a stable set using lopsided independent transversals}},
+Journal of Graph Theory \textbf{67} (2011), 300--305.
+
+\bibitem[Moh10]{Moh10}
+B.~Mohar, \emph{Eigenvalues and colorings of digraphs},
+Linear Algebra and its Applications \textbf{432} (2010), 2273--2277.
+
+\bibitem[NL82]{NL82}
+V.~Neumann-Lara,
+\emph{\href{https://doi.org/10.1016/0095-8956(82)90046-6}{The dichromatic
+number of a digraph}},
+Journal of Combinatorial Theory, Series B \textbf{33} (1982), 265--270.
+
+\bibitem[Pic23]{Pic23}
+L.~Picasarri-Arrieta,
+\emph{Strengthening the Directed Brooks' Theorem for oriented graphs and
+consequences on digraph redicolouring},
+preprint, \href{https://arxiv.org/abs/2301.04881}{arXiv:2301.04881}, 2023.
+
+\bibitem[Ree98]{Ree98}
+B.~Reed, \emph{\(\omega\), \(\Delta\), and \(\chi\)},
+Journal of Graph Theory \textbf{27} (1998), 177--212.
+
+\bibitem[WP26]{WP26}
+P.~Wu and Q.~Peng,
+\emph{Reed's colouring conjecture up to a square-root error: local and list bounds},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.25114587}{doi:10.5281/zenodo.25114587}.
+
+\end{thebibliography}
+\end{document}
